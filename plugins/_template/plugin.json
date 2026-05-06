@@ -1,0 +1,39 @@
+{
+  "$schema": "kv-plugin-v1",
+  "name": "your-plugin-name",
+  "display_name": "Your Plugin Display Name",
+  "description": "One sentence describing what this plugin does.",
+  "version": "1.0.0",
+  "author": "your-github-username",
+
+  "run": {
+    "cmd": "python server.py",
+    "cwd": ".",
+    "env_file": ".env",
+    "language": "python",
+    "requirements": "requirements.txt"
+  },
+
+  "port": 0,
+  "health": {
+    "endpoint": "/health",
+    "interval_s": 30,
+    "timeout_s": 5,
+    "retries": 3
+  },
+
+  "infrastructure": {
+    "requires": [],
+    "docker_compose": null
+  },
+
+  "auto_start": false,
+  "restart_policy": "on-failure",
+
+  "menu": {
+    "group": "Plugins",
+    "icon": "🔌",
+    "url": "",
+    "actions": []
+  }
+}
